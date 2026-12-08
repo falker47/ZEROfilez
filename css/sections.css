@@ -37,6 +37,10 @@ section h2 {
   border: 0;
   font-size: 1.1em;
   line-height: 1.15;
+  /* One line next to the status, whatever the font: wider fonts trim the title. */
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
 }
 
 .files-section h2 {
