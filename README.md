@@ -234,7 +234,7 @@ It includes:
 - Windows regression tests using an isolated WinGet stub.
 - Windows-runner installation checks for the generated Hermes Agent and OpenClaw setup procedures.
 
-The test suite covers setup generation, package IDs and sources, catalog organization, download choices, link-maintenance behavior, local icon assets, and selected UI integration points.
+The test suite covers setup generation, package IDs and sources, catalog organization, download choices, link-maintenance behavior, local icon assets, and selected UI integration points. A layout test opens every screen in a local Chrome or Edge at 390×664, 768×1024, 1280×720 and 1440×900 and fails if the page scrolls: long lists scroll inside their own panel. Without a browser it is skipped; `CHROME_PATH` points it to one.
 
 Run the Node.js test suite locally with:
 

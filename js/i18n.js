@@ -36,7 +36,7 @@ const STRINGS = {
         'vault.decrypting': '🔄 Decrypting package...',
         'vault.decrypted': '✅ Package decrypted!',
         'vault.decryptError': ({ message }) => `❌ Package decryption error: ${message}`,
-        'vault.localOnly': '🔒 Encryption happens locally in your browser. No data is sent to any server.',
+        'vault.localOnly': '🔒 It all happens in your browser: no data is sent to a server.',
         'vault.fileDownloaded': ({ name }) => `✅ File downloaded: ${name}`,
         'vault.noFiles': 'No files found in the package',
         'vault.download': 'Download',

@@ -5,28 +5,31 @@
   }
 
   header {
-    padding: 12px;
-    margin-bottom: 10px;
+    padding: 10px 12px;
+    margin-bottom: 8px;
   }
 
   header h1 {
     font-size: 1.6em;
-    margin-bottom: 4px;
+    margin-bottom: 2px;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
   }
 
   header p {
-    font-size: 0.9em;
+    font-size: .8125rem;
   }
 
   /* Slightly smaller download info text on mobile */
   .download-info {
-    font-size: 0.9em;
+    font-size: .8125rem;
+    line-height: 1.35;
   }
 
-  main {
+  main,
+  .page-content,
+  .row.two-col {
     gap: 8px;
   }
 
@@ -45,25 +48,12 @@
     font-size: 1.2em;
   }
 
-  /* Mobile: files list fixed via variable */
-  .files-list {
-    height: var(--filelist-height-mobile);
-    max-height: var(--filelist-height-mobile);
-    min-height: var(--filelist-height-mobile);
-    overflow-y: auto;
-    overflow-x: hidden;
-    width: 100%;
-    max-width: 100%;
-    box-sizing: border-box;
-    padding: 0;
-  }
-
   /* Mobile: files-section specifica */
   .files-section {
     width: 100%;
     max-width: 100%;
     box-sizing: border-box;
-    overflow: hidden;
+    overflow-x: clip;
   }
 
   /* Mobile: filename 50%, actions 50% (considerando padding e gap) */
@@ -103,9 +93,8 @@
     min-height: 32px;
   }
 
-  /* Mobile: progress bar più alta */
   .progress-bar {
-    height: 16px;
+    height: 10px;
   }
 }
 
@@ -119,8 +108,13 @@
     font-size: 1.5em;
   }
 
-  header p {
-    font-size: 0.9em;
+  #mainTitle .brand-wordmark {
+    width: 210px;
+  }
+
+  /* One-line subtitle: the toggle already names the Vault mode. */
+  #mainSubtitle :is(.mode-label, .mode-separator) {
+    display: none;
   }
 
   section {
@@ -135,23 +129,11 @@
     font-size: 1em;
   }
 
-  .files-list {
-    height: var(--filelist-height-mobile);
-    max-height: var(--filelist-height-mobile);
-    min-height: var(--filelist-height-mobile);
-    overflow-y: auto;
-    overflow-x: hidden;
-    width: 100%;
-    max-width: 100%;
-    box-sizing: border-box;
-    padding: 0;
-  }
-
   .files-section {
     width: 100%;
     max-width: 100%;
     box-sizing: border-box;
-    overflow: hidden;
+    overflow-x: clip;
   }
 
   /* Mobile molto piccolo: proporzioni mantenute ma più compatte */
@@ -293,8 +275,8 @@
   }
 
   footer {
-    margin-top: 16px;
-    padding: 10px 0;
+    margin-top: 8px;
+    padding: 6px 0;
   }
 
   footer p {
@@ -347,7 +329,6 @@
   }
 
   .windows-setup-builder {
-    height: clamp(430px, calc(100dvh - 235px), 620px);
     padding: 8px;
   }
 
@@ -391,7 +372,6 @@
   }
 
   .windows-setup-builder {
-    height: clamp(410px, calc(100dvh - 205px), 590px);
     padding: 7px;
   }
 
@@ -482,14 +462,28 @@
 
   #emulation-list .files-grid { grid-template-columns: minmax(0, 1fr); }
 
-  #pc-programs-list { max-height: none; }
-
   .panacea-featured-card:not(.panacea-setup-featured) .panacea-featured-actions {
     padding: 8px;
   }
 
   .key-section,
-  .package-section { padding: 12px; }
+  .package-section {
+    gap: 5px 10px;
+    padding: 7px 10px;
+  }
+
+  :is(.key-section, .package-section) h2 { font-size: .95em; }
+
+  /* Narrower UI font so title and status share the row on phones. */
+  :is(.key-section, .package-section) .status {
+    padding: 4px 7px;
+    font: 500 .72rem/1.25 var(--font-ui);
+  }
+
+  .files-section h2 {
+    font-size: 1em;
+    margin-bottom: 5px;
+  }
 }
 
 @media (max-width: 480px) {

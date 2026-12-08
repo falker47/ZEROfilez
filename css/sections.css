@@ -7,12 +7,18 @@ section {
   background: var(--bg-surface);
 }
 
-/* Reduce vertical padding specifically for key and package sections */
+/* Vault keys: title and status on one row, file picker underneath,
+   so the file list keeps most of the screen. */
 .key-section,
 .package-section {
   min-width: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px 12px;
   border-top-color: var(--signal-border);
-  padding: 14px;
+  padding: 12px 14px;
+  text-align: left;
 }
 
 section h2 {
@@ -24,12 +30,12 @@ section h2 {
   padding-bottom: 6px;
 }
 
-/* Denser titles for key and package sections specifically */
 .key-section h2,
 .package-section h2 {
+  margin: 0;
+  padding: 0;
+  border: 0;
   font-size: 1.1em;
-  margin-bottom: 6px;
-  padding-bottom: 4px;
   line-height: 1.15;
 }
 
@@ -37,32 +43,32 @@ section h2 {
   font-size: 1.2em;
 }
 
-/* Allinea al centro le sezioni chiave e package */
-.key-section,
-.package-section {
-  text-align: left;
-}
-.key-section .input-group,
-.package-section .input-group {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  align-items: start;
-  gap: 8px;
-}
-/* Remove extra bottom space inside key/package sections */
-.key-section .input-group,
-.package-section .input-group {
-  margin-bottom: 0;
+/* Vault: the file list takes the room left by keys, search and progress. */
+.files-section {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
 }
 
-/* Allinea status sulla stessa riga dell'input */
+.files-section .input-group {
+  flex: 0 0 auto;
+  margin-bottom: 8px;
+}
+
+.key-section .input-group,
+.package-section .input-group {
+  display: contents;
+}
+
 .key-section .status,
 .package-section .status {
-  justify-self: start;
+  justify-self: end;
   margin: 0;
+  padding: 5px 10px;
   max-width: 100%;
   overflow-wrap: anywhere;
   font-family: var(--font-index);
+  text-align: right;
 }
 .key-section .input-group label,
 .package-section .input-group label {
@@ -71,6 +77,8 @@ section h2 {
 }
 .key-section .input-group input,
 .package-section .input-group input {
+  grid-column: 1 / -1;
+  min-height: 44px;
   width: 100%;
   min-width: 0;
   max-width: none;
@@ -85,7 +93,9 @@ section h2 {
   display: flex;
   flex-direction: column;
   gap: 6px;
-  height: var(--filelist-height-desktop); /* desktop height */
+  flex: 1 1 auto;
+  min-height: 6rem;
+  contain: size;
   overflow-y: auto;
   overflow-x: hidden;
   padding: 0;
@@ -97,6 +107,7 @@ section h2 {
 .files-list:empty::before,
 .files-list.empty::before {
   content: attr(data-placeholder);
+  box-sizing: border-box;
   display: grid;
   place-items: center;
   min-height: 100%;
@@ -184,6 +195,9 @@ section h2 {
 }
 
 .download-section {
+  flex: 0 0 auto;
+  display: grid;
+  gap: 8px;
   border-left: 2px solid var(--accent-color);
   text-align: center;
 }
@@ -195,6 +209,7 @@ section h2 {
 
 /* Download Page Styles */
 .page-content {
+  flex: 1 1 auto;
   display: flex;
   flex-direction: column;
   gap: 12px;
@@ -226,7 +241,6 @@ section h2 {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
   gap: 8px;
-  height: calc(100vh - 340px);
   overflow-y: auto;
   padding: 4px;
   scrollbar-width: thin;
@@ -592,6 +606,7 @@ section h2 {
 .setup-step-body {
   flex: 1 1 auto;
   min-height: 0;
+  contain: size;
   overflow-y: auto;
   overflow-x: hidden;
   padding: 2px 4px 3px 0;
@@ -968,27 +983,56 @@ section h2 {
   font-size: 0.68em;
 }
 
+/* Download: each section fills the shell; its list is the only scroll surface.
+   Lists ignore their content when sizing (contain: size) and never shrink below
+   a useful height, so on very short screens the page scrolls instead. */
+#quickStartupPage .downloads-section {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+}
+
+#quickStartupPage .downloads-section > .search-container,
+#pcProgramsToolbar,
+#pc-programs-tab .pc-setup-entry {
+  flex: 0 0 auto;
+}
+
+#quickStartupPage .downloads-section > .search-container {
+  margin-bottom: 8px;
+}
+
+#emulation-list,
+#pc-programs-list,
+#apk-files-list {
+  flex: 1 1 auto;
+  min-height: 9rem;
+  display: flex;
+  flex-direction: column;
+}
+
+#quickStartupPage .files-grid {
+  flex: 1 1 auto;
+  min-height: 0;
+  height: auto;
+  overflow-y: auto;
+}
+
+:is(#emulation-list, #apk-files-list) > .files-grid,
+#pc-programs-list {
+  contain: size;
+}
+
+#pc-programs-tab .windows-setup-builder {
+  flex: 1 1 auto;
+  min-height: 18rem;
+  height: auto;
+  margin-bottom: 0;
+}
+
 @media (min-width: 769px) {
-  #quickStartupPage {
-    min-height: 0;
-  }
-
-  #quickStartupPage .downloads-section {
-    height: clamp(340px, calc(100dvh - 250px), 780px);
-    min-height: 0;
-    display: flex;
-    flex-direction: column;
-    overflow: hidden;
-  }
-
-  #quickStartupPage .downloads-section > .search-container {
-    flex: 0 0 auto;
-    margin-bottom: 8px;
-  }
-
   #pcProgramsToolbar {
     --pc-toolbar-control-height: 48px;
-    flex: 0 0 auto;
     display: grid;
     grid-template-columns: minmax(0, 1.15fr) minmax(310px, .85fr);
     align-items: stretch;
@@ -1059,36 +1103,10 @@ section h2 {
     text-overflow: ellipsis;
   }
 
-  #emulation-list,
-  #pc-programs-list,
-  #apk-files-list {
-    flex: 1 1 auto;
-    min-height: 0;
-    display: flex;
-    flex-direction: column;
-  }
-
-  #quickStartupPage .files-grid {
-    flex: 1 1 auto;
-    min-height: 0;
-    height: auto;
-    overflow-y: auto;
-  }
-
   #emulation-tab .file-card,
   #pc-programs-tab .file-card,
   #apk-files-tab .file-card {
     height: var(--startup-card-height-desktop);
-  }
-
-  #pc-programs-tab .pc-setup-entry {
-    flex: 0 0 auto;
-  }
-
-  #pc-programs-tab .windows-setup-builder {
-    flex: 1 1 auto;
-    height: auto;
-    margin-bottom: 0;
   }
 }
 
@@ -1102,7 +1120,8 @@ section h2 {
   scrollbar-color: var(--border-default) transparent;
 }
 
-#pc-programs-list .pc-program-category {
+/* Featured card and categories keep their size; the list scrolls instead. */
+#pc-programs-list > * {
   flex: 0 0 auto;
 }
 
@@ -1165,10 +1184,6 @@ section h2 {
 }
 
 @media (max-width: 768px) {
-  #pc-programs-list {
-    max-height: 65vh;
-  }
-
   #quickStartupPage #pc-programs-list .pc-program-grid {
     grid-template-columns: minmax(0, 1fr);
     gap: 8px;

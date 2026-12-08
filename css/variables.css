@@ -11,9 +11,7 @@
   --gridline: #b4d0cb0a;
   --technical-grid: linear-gradient(to right, var(--gridline) 1px, transparent 1px),
                     linear-gradient(to bottom, var(--gridline) 1px, transparent 1px);
-  /* Centralized file list heights */
-  --filelist-height-desktop: 280px;
-  --filelist-height-mobile: 200px;
+  /* Catalog card height */
   --startup-card-height-desktop: 74px;
 
   /* --- Primitives --- */

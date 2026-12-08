@@ -297,7 +297,7 @@ test('PC setup builder exposes a compact component-based three-step flow', async
     assert.doesNotMatch(indexHtml, /Select for setup/);
     assert.doesNotMatch(indexHtml, /Generate setup/);
 
-    assert.match(sectionsCss, /#quickStartupPage \.downloads-section[\s\S]*height:\s*clamp\(/);
+    assert.match(sectionsCss, /#quickStartupPage \.downloads-section\s*\{[^}]*flex:\s*1 1 auto/);
     assert.match(sectionsCss, /#quickStartupPage \.files-grid[\s\S]*flex:\s*1 1 auto/);
     assert.match(sectionsCss, /#pcProgramsToolbar[\s\S]*--pc-toolbar-control-height:\s*48px/);
     assert.match(sectionsCss, /#pcProgramsToolbar #pcSearchInput[\s\S]*height:\s*var\(--pc-toolbar-control-height\)/);
