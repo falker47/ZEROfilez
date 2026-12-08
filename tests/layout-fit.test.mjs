@@ -99,6 +99,7 @@ function launchBrowser(executable) {
     let nextId = 0;
     let buffer = '';
 
+    child.stdio[3].on('error', () => {});
     child.stdio[4].setEncoding('utf8');
     child.stdio[4].on('data', chunk => {
         buffer += chunk;
@@ -118,19 +119,35 @@ function launchBrowser(executable) {
         pending.clear();
     });
 
+    // Every command gets a deadline, so a stuck browser fails the test instead of hanging CI.
     const send = (method, params = {}, sessionId) => new Promise((resolve, reject) => {
         const id = ++nextId;
-        pending.set(id, { resolve, reject });
+        const timer = setTimeout(() => {
+            pending.delete(id);
+            reject(new Error(`${method} got no answer from the browser.`));
+        }, 30_000);
+        const settle = finish => value => {
+            clearTimeout(timer);
+            finish(value);
+        };
+        pending.set(id, { resolve: settle(resolve), reject: settle(reject) });
         child.stdio[3].write(JSON.stringify({ id, method, params, ...(sessionId ? { sessionId } : {}) }) + '\0');
     });
 
     const close = async () => {
-        if (child.exitCode === null) {
+        if (child.exitCode === null && child.signalCode === null) {
             const exited = new Promise(done => child.once('exit', done));
-            child.kill();
+            // Browser.close also stops the helper processes; force it if Chrome hangs.
+            send('Browser.close').catch(() => {});
+            const force = setTimeout(() => child.kill('SIGKILL'), 5_000);
             await exited;
+            clearTimeout(force);
         }
-        rmSync(profile, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 });
+        try {
+            rmSync(profile, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 });
+        } catch {
+            // A helper process may still be writing; a leftover temp profile is harmless.
+        }
     };
 
     return { send, close };
@@ -252,6 +269,7 @@ test('every screen fits the first view at the four reference sizes', { timeout: 
         assert.deepEqual(failures, []);
     } finally {
         await browser.close();
+        server.closeAllConnections();
         await new Promise(done => server.close(done));
     }
 });
