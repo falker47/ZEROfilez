@@ -24,7 +24,7 @@ jobs:
       - name: Run update script
         run: node scripts/update-links.js
         env:
-          # Optional: Add GITHUB_TOKEN if you hit rate limits, though public repos usually have enough quota
+          # Authenticates GitHub API calls: unauthenticated runners share a 60 requests/hour limit
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Commit and push if changed

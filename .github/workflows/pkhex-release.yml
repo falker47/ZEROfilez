@@ -30,8 +30,10 @@ jobs:
       - name: Resolve the latest stable upstream release
         id: version
         shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
-          $release = Invoke-RestMethod -Uri 'https://api.github.com/repos/kwsch/PKHeX/releases/latest' -TimeoutSec 30
+          $release = Invoke-RestMethod -Uri 'https://api.github.com/repos/kwsch/PKHeX/releases/latest' -Headers @{ Authorization = "Bearer $env:GH_TOKEN" } -TimeoutSec 30
           if ($release.draft -or $release.prerelease -or $release.tag_name -notmatch '^\d{2}\.\d{2}\.\d+$') {
             throw 'PKHeX upstream did not return a stable numeric release tag.'
           }

@@ -610,7 +610,8 @@ async function updateGithubRelease(name, repo, assetFilter, regexPattern, curren
         const url = tagPrefix 
             ? `https://api.github.com/repos/${repo}/releases`
             : `https://api.github.com/repos/${repo}/releases/latest`;
-        const resp = await fetch(url);
+        const token = process.env.GITHUB_TOKEN;
+        const resp = await fetch(url, token ? { headers: { Authorization: `Bearer ${token}` } } : undefined);
         if (!resp.ok) throw new Error(`HTTP error! status: ${resp.status}`);
         const data = await resp.json();
 
