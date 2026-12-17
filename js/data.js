@@ -134,7 +134,7 @@ export const ITEMS = {
             "icon": ICONS.psp,
             "subtext": "PPSSPP",
             "pc": {
-                "url": "https://www.ppsspp.org/files/2_0/PPSSPPSetup.exe"
+                "url": "https://www.ppsspp.org/files/2_0_1/PPSSPPSetup.exe"
             },
             "android": {
                 "appId": "org.ppsspp.ppsspp",
