@@ -174,7 +174,7 @@ export const ITEMS = {
             "icon": ICONS.ps3,
             "subtext": "RPCS3",
             "pc": {
-                "url": "https://github.com/RPCS3/rpcs3-binaries-win/releases/download/build-253dc1f6cf3abf9269ea14320e115e5a4e3a852f/rpcs3-v0.0.44-20775-253dc1f6_win64_msvc.7z"
+                "url": "https://github.com/RPCS3/rpcs3-binaries-win/releases/download/build-c2eb645911513ecfacdb97c0cdf04a190b27d289/rpcs3-v0.0.44-20780-c2eb6459_win64_msvc.7z"
             },
             "android": null
         },
